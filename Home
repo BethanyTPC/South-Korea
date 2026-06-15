@@ -1,0 +1,1256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>✈ Seoul & Busan — Our Trip 🌸</title>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@400;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --indigo: #1A0A3D;
+    --indigo-mid: #2D1560;
+    --lavender: #C9B8F5;
+    --pink: #F5B8D4;
+    --mint: #B8F0E0;
+    --cyan: #7EEDDA;
+    --cream: #FFF8F2;
+    --gold: #FFE580;
+    --text-on-dark: #EDE8FF;
+    --text-muted: #9B8EC4;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--indigo);
+    color: var(--text-on-dark);
+    font-family: 'Nunito', sans-serif;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  /* ── Starfield ── */
+  #stars {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .star {
+    position: absolute;
+    border-radius: 50%;
+    background: white;
+    animation: twinkle var(--d, 3s) ease-in-out infinite;
+    opacity: 0;
+  }
+  @keyframes twinkle {
+    0%, 100% { opacity: 0; }
+    50% { opacity: var(--o, 0.7); }
+  }
+
+  /* ── Scanline overlay ── */
+  body::after {
+    content: '';
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0,0,0,0.03) 2px,
+      rgba(0,0,0,0.03) 4px
+    );
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  /* ── Layout ── */
+  .container {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 0 24px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ── Hero ── */
+  .hero {
+    text-align: center;
+    padding: 60px 24px 48px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .pixel-torii {
+    display: block;
+    margin: 0 auto 32px;
+    animation: float 4s ease-in-out infinite;
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+
+  .hero-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--cyan);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .hero-title {
+    font-family: 'Press Start 2P', monospace;
+    font-size: clamp(18px, 4vw, 28px);
+    line-height: 1.6;
+    color: var(--lavender);
+    text-shadow:
+      0 0 20px rgba(201, 184, 245, 0.6),
+      0 0 40px rgba(201, 184, 245, 0.3);
+    margin-bottom: 8px;
+  }
+
+  .hero-title span {
+    color: var(--cyan);
+    text-shadow:
+      0 0 20px rgba(126, 237, 218, 0.7),
+      0 0 40px rgba(126, 237, 218, 0.4);
+  }
+
+  .hero-subtitle {
+    font-family: 'Press Start 2P', monospace;
+    font-size: clamp(9px, 2vw, 12px);
+    color: var(--pink);
+    line-height: 2;
+    margin-bottom: 28px;
+    text-shadow: 0 0 10px rgba(245, 184, 212, 0.5);
+  }
+
+  .hero-meta {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+
+  .meta-pill {
+    background: rgba(201, 184, 245, 0.1);
+    border: 1px solid rgba(201, 184, 245, 0.3);
+    color: var(--lavender);
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    padding: 6px 16px;
+    border-radius: 20px;
+    letter-spacing: 0.1em;
+  }
+
+  /* ── Crew section ── */
+  .section {
+    padding: 40px 0;
+  }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--cyan);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, rgba(126,237,218,0.3), transparent);
+  }
+
+  .crew-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 14px;
+  }
+
+  .crew-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(201, 184, 245, 0.2);
+    border-radius: 16px;
+    padding: 20px 16px;
+    text-align: center;
+    transition: transform 0.2s, border-color 0.2s;
+  }
+  .crew-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(201, 184, 245, 0.5);
+  }
+
+  .crew-emoji {
+    font-size: 32px;
+    display: block;
+    margin-bottom: 10px;
+  }
+
+  .crew-name {
+    font-weight: 800;
+    font-size: 15px;
+    color: var(--cream);
+    margin-bottom: 8px;
+  }
+
+  .crew-vibes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    justify-content: center;
+  }
+
+  .vibe-tag {
+    font-size: 10px;
+    font-family: 'DM Mono', monospace;
+    padding: 2px 8px;
+    border-radius: 10px;
+    background: rgba(201,184,245,0.12);
+    color: var(--lavender);
+  }
+  .vibe-tag.pink { background: rgba(245,184,212,0.12); color: var(--pink); }
+  .vibe-tag.mint { background: rgba(184,240,224,0.12); color: var(--mint); }
+  .vibe-tag.cyan { background: rgba(126,237,218,0.12); color: var(--cyan); }
+  .vibe-tag.gold { background: rgba(255,229,128,0.12); color: var(--gold); }
+
+  /* ── Quick Stats ── */
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 12px;
+    margin-bottom: 0;
+  }
+
+  .stat-card {
+    background: linear-gradient(135deg, rgba(201,184,245,0.08), rgba(126,237,218,0.06));
+    border: 1px solid rgba(126,237,218,0.2);
+    border-radius: 14px;
+    padding: 18px 14px;
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 18px;
+    color: var(--cyan);
+    text-shadow: 0 0 12px rgba(126,237,218,0.5);
+    display: block;
+    margin-bottom: 8px;
+  }
+
+  .stat-label {
+    font-size: 11px;
+    color: var(--text-muted);
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.05em;
+  }
+
+  /* ── Itinerary ── */
+  .days-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .day-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(201,184,245,0.15);
+    border-radius: 20px;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .day-card:hover {
+    border-color: rgba(201,184,245,0.35);
+  }
+
+  .day-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 22px;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .day-stamp {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 9px;
+    line-height: 1.5;
+    padding: 8px 12px;
+    border-radius: 10px;
+    text-align: center;
+    min-width: 72px;
+    flex-shrink: 0;
+  }
+  .stamp-purple { background: rgba(201,184,245,0.15); color: var(--lavender); border: 1px solid rgba(201,184,245,0.3); }
+  .stamp-pink   { background: rgba(245,184,212,0.15); color: var(--pink);     border: 1px solid rgba(245,184,212,0.3); }
+  .stamp-mint   { background: rgba(184,240,224,0.15); color: var(--mint);     border: 1px solid rgba(184,240,224,0.3); }
+  .stamp-cyan   { background: rgba(126,237,218,0.15); color: var(--cyan);     border: 1px solid rgba(126,237,218,0.3); }
+  .stamp-gold   { background: rgba(255,229,128,0.15); color: var(--gold);     border: 1px solid rgba(255,229,128,0.3); }
+
+  .day-title-block { flex: 1; }
+
+  .day-title {
+    font-weight: 800;
+    font-size: 16px;
+    color: var(--cream);
+    margin-bottom: 4px;
+  }
+
+  .day-vibe-text {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-style: italic;
+  }
+
+  .day-toggle {
+    font-size: 18px;
+    color: var(--text-muted);
+    transition: transform 0.3s;
+    flex-shrink: 0;
+  }
+  .day-card.open .day-toggle { transform: rotate(180deg); }
+
+  .day-body {
+    display: none;
+    padding: 0 22px 20px;
+  }
+  .day-card.open .day-body { display: block; }
+
+  .day-divider {
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(201,184,245,0.2), transparent);
+    margin-bottom: 18px;
+  }
+
+  .event-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .event {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+
+  .event-time {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--text-muted);
+    min-width: 72px;
+    padding-top: 3px;
+    letter-spacing: 0.05em;
+  }
+
+  .event-content { flex: 1; }
+
+  .event-name {
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--text-on-dark);
+    margin-bottom: 3px;
+  }
+
+  .event-detail {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.55;
+  }
+
+  .event-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 6px;
+  }
+
+  .etag {
+    font-size: 10px;
+    font-family: 'DM Mono', monospace;
+    padding: 2px 8px;
+    border-radius: 8px;
+  }
+  .etag-spa     { background: rgba(245,184,212,0.15); color: var(--pink); }
+  .etag-food    { background: rgba(255,229,128,0.12); color: var(--gold); }
+  .etag-nature  { background: rgba(184,240,224,0.12); color: var(--mint); }
+  .etag-culture { background: rgba(201,184,245,0.12); color: var(--lavender); }
+  .etag-shop    { background: rgba(245,184,212,0.1);  color: var(--pink); }
+  .etag-bar     { background: rgba(126,237,218,0.1);  color: var(--cyan); }
+  .etag-kpop    { background: rgba(245,184,212,0.18); color: #f799c8; }
+  .etag-flex    { background: rgba(255,255,255,0.05); color: var(--text-muted); }
+
+  .food-note-box {
+    margin-top: 14px;
+    padding: 12px 14px;
+    background: rgba(255,229,128,0.05);
+    border-left: 2px solid rgba(255,229,128,0.35);
+    border-radius: 0 10px 10px 0;
+    font-size: 12px;
+    color: #b8a860;
+    line-height: 1.6;
+  }
+  .food-note-box strong { color: var(--gold); }
+
+  /* ── Food Notes ── */
+  .food-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+  }
+
+  .food-person-card {
+    border-radius: 14px;
+    padding: 16px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .food-person-name {
+    font-weight: 800;
+    font-size: 13px;
+    color: var(--cream);
+    margin-bottom: 4px;
+  }
+
+  .food-person-emoji { margin-right: 6px; }
+
+  .food-tips {
+    list-style: none;
+    margin-top: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .food-tips li {
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.4;
+    padding-left: 12px;
+    position: relative;
+  }
+  .food-tips li::before {
+    content: '›';
+    position: absolute;
+    left: 0;
+    color: var(--cyan);
+  }
+
+  /* ── Packing list ── */
+  .pack-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+  }
+
+  .pack-category {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(201,184,245,0.12);
+    border-radius: 14px;
+    padding: 16px;
+  }
+
+  .pack-cat-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--lavender);
+    margin-bottom: 10px;
+  }
+
+  .pack-items {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .pack-items li {
+    font-size: 13px;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: color 0.15s;
+  }
+  .pack-items li:hover { color: var(--cream); }
+  .pack-items li.checked { color: rgba(126,237,218,0.5); text-decoration: line-through; }
+
+  .check-box {
+    width: 14px;
+    height: 14px;
+    border: 1px solid rgba(201,184,245,0.3);
+    border-radius: 4px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    color: var(--cyan);
+  }
+
+  /* ── Tips section ── */
+  .tips-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 12px;
+  }
+
+  .tip-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(126,237,218,0.15);
+    border-radius: 14px;
+    padding: 18px;
+  }
+
+  .tip-icon { font-size: 22px; margin-bottom: 8px; display: block; }
+
+  .tip-title {
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--cyan);
+    margin-bottom: 6px;
+  }
+
+  .tip-text {
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  /* ── Footer ── */
+  .footer {
+    text-align: center;
+    padding: 48px 24px 60px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .footer-pixel {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 10px;
+    color: var(--text-muted);
+    line-height: 2.2;
+  }
+
+  .footer-glow {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 14px;
+    color: var(--pink);
+    text-shadow: 0 0 20px rgba(245,184,212,0.6);
+    margin-bottom: 12px;
+    display: block;
+    animation: glow-pulse 3s ease-in-out infinite;
+  }
+  @keyframes glow-pulse {
+    0%, 100% { text-shadow: 0 0 20px rgba(245,184,212,0.6); }
+    50% { text-shadow: 0 0 35px rgba(245,184,212,0.9), 0 0 60px rgba(245,184,212,0.3); }
+  }
+
+  /* ── Horizontal rule ── */
+  .pixel-rule {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 8px 0 32px;
+    color: var(--text-muted);
+    font-size: 14px;
+  }
+  .pixel-rule::before, .pixel-rule::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(201,184,245,0.25), transparent);
+  }
+
+  @media (max-width: 500px) {
+    .hero-title { font-size: 16px; }
+    .hero-subtitle { font-size: 8px; }
+    .stat-num { font-size: 14px; }
+    .day-stamp { font-size: 8px; min-width: 60px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pixel-torii, .star, .footer-glow { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Starfield -->
+<div id="stars"></div>
+
+<!-- ══════════════════ HERO ══════════════════ -->
+<section class="hero">
+
+  <!-- Pixel torii gate SVG -->
+  <svg class="pixel-torii" width="180" height="140" viewBox="0 0 180 140" xmlns="http://www.w3.org/2000/svg" aria-label="Pixel art torii gate">
+    <defs>
+      <filter id="gate-glow">
+        <feGaussianBlur stdDeviation="3" result="blur"/>
+        <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+    </defs>
+    <!-- Moon -->
+    <circle cx="142" cy="28" r="14" fill="none" stroke="#FFE580" stroke-width="2" opacity="0.6"/>
+    <circle cx="148" cy="24" r="10" fill="#1A0A3D"/>
+    <!-- Stars near moon -->
+    <rect x="120" y="14" width="3" height="3" fill="#C9B8F5" opacity="0.7"/>
+    <rect x="160" y="38" width="2" height="2" fill="#7EEDDA" opacity="0.6"/>
+    <rect x="108" y="32" width="2" height="2" fill="#F5B8D4" opacity="0.5"/>
+    <!-- Top beam shadow -->
+    <rect x="12" y="38" width="156" height="18" rx="2" fill="#2D1560"/>
+    <!-- Top beam -->
+    <rect x="10" y="34" width="160" height="14" rx="2" fill="#C9B8F5" filter="url(#gate-glow)"/>
+    <!-- Curved top detail (pixel style) -->
+    <rect x="18" y="30" width="144" height="6" rx="1" fill="#F5B8D4"/>
+    <!-- Lintel shadow -->
+    <rect x="26" y="56" width="128" height="10" rx="1" fill="#2D1560"/>
+    <!-- Lintel -->
+    <rect x="24" y="52" width="132" height="8" rx="1" fill="#B8F0E0"/>
+    <!-- Left pillar -->
+    <rect x="28" y="58" width="18" height="76" rx="3" fill="#C9B8F5" filter="url(#gate-glow)"/>
+    <!-- Left pillar detail -->
+    <rect x="31" y="62" width="12" height="4" fill="#2D1560" opacity="0.4"/>
+    <rect x="31" y="74" width="12" height="4" fill="#2D1560" opacity="0.4"/>
+    <!-- Right pillar -->
+    <rect x="134" y="58" width="18" height="76" rx="3" fill="#C9B8F5" filter="url(#gate-glow)"/>
+    <rect x="137" y="62" width="12" height="4" fill="#2D1560" opacity="0.4"/>
+    <rect x="137" y="74" width="12" height="4" fill="#2D1560" opacity="0.4"/>
+    <!-- Ground step -->
+    <rect x="18" y="130" width="144" height="8" rx="2" fill="#2D1560" opacity="0.8"/>
+    <!-- Lanterns -->
+    <rect x="36" y="70" width="10" height="14" rx="2" fill="#FFE580" opacity="0.85"/>
+    <rect x="37" y="68" width="8" height="3" fill="#C9B8F5"/>
+    <rect x="38" y="84" width="6" height="3" fill="#C9B8F5"/>
+    <rect x="134" y="70" width="10" height="14" rx="2" fill="#FFE580" opacity="0.85"/>
+    <rect x="135" y="68" width="8" height="3" fill="#C9B8F5"/>
+    <rect x="136" y="84" width="6" height="3" fill="#C9B8F5"/>
+    <!-- Cherry blossom pixels scattered -->
+    <rect x="56" y="26" width="4" height="4" fill="#F5B8D4" opacity="0.8"/>
+    <rect x="72" y="18" width="3" height="3" fill="#F5B8D4" opacity="0.6"/>
+    <rect x="90" y="22" width="4" height="4" fill="#F5B8D4" opacity="0.7"/>
+    <rect x="62" y="14" width="3" height="3" fill="#FFE580" opacity="0.5"/>
+    <rect x="100" y="14" width="3" height="3" fill="#F5B8D4" opacity="0.5"/>
+  </svg>
+
+  <div class="hero-eyebrow">✦ june 2026 ✦ 7 days ✦ 4 travelers ✦</div>
+
+  <h1 class="hero-title">SEOUL &amp; BUSAN<br><span>서울 &amp; 부산</span></h1>
+  <p class="hero-subtitle">our trip. our rules. no janky group chats.</p>
+
+  <div class="hero-meta">
+    <span class="meta-pill">✈ incheon intl</span>
+    <span class="meta-pill">🚄 ktx day 5</span>
+    <span class="meta-pill">🛖 gimhae departure</span>
+  </div>
+</section>
+
+<div class="container">
+
+  <!-- ══════════════════ STATS ══════════════════ -->
+  <section class="section">
+    <div class="section-label">the numbers</div>
+    <div class="stats-row">
+      <div class="stat-card"><span class="stat-num">7</span><span class="stat-label">days</span></div>
+      <div class="stat-card"><span class="stat-num">4</span><span class="stat-label">travelers</span></div>
+      <div class="stat-card"><span class="stat-num">2</span><span class="stat-label">cities</span></div>
+      <div class="stat-card"><span class="stat-num">2</span><span class="stat-label">spa days</span></div>
+      <div class="stat-card"><span class="stat-num">∞</span><span class="stat-label">k-beauty</span></div>
+    </div>
+  </section>
+
+  <!-- ══════════════════ CREW ══════════════════ -->
+  <section class="section">
+    <div class="section-label">the crew</div>
+    <div class="crew-grid">
+      <div class="crew-card">
+        <span class="crew-emoji">🌸</span>
+        <div class="crew-name">Bethany</div>
+        <div class="crew-vibes">
+          <span class="vibe-tag pink">spas</span>
+          <span class="vibe-tag mint">seafood</span>
+          <span class="vibe-tag">local vibes</span>
+          <span class="vibe-tag cyan">nature</span>
+        </div>
+      </div>
+      <div class="crew-card">
+        <span class="crew-emoji">💜</span>
+        <div class="crew-name">Kaitlyn</div>
+        <div class="crew-vibes">
+          <span class="vibe-tag pink">k-pop</span>
+          <span class="vibe-tag">beauty</span>
+          <span class="vibe-tag cyan">spas</span>
+          <span class="vibe-tag gold">shopping</span>
+        </div>
+      </div>
+      <div class="crew-card">
+        <span class="crew-emoji">🐚</span>
+        <div class="crew-name">Jacob</div>
+        <div class="crew-vibes">
+          <span class="vibe-tag mint">seafood</span>
+          <span class="vibe-tag cyan">bars</span>
+          <span class="vibe-tag">history</span>
+          <span class="vibe-tag">nature</span>
+        </div>
+      </div>
+      <div class="crew-card">
+        <span class="crew-emoji">🏯</span>
+        <div class="crew-name">Michael</div>
+        <div class="crew-vibes">
+          <span class="vibe-tag">historic sites</span>
+          <span class="vibe-tag cyan">bars</span>
+          <span class="vibe-tag mint">nature</span>
+          <span class="vibe-tag">hiking</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════ ITINERARY ══════════════════ -->
+  <section class="section">
+    <div class="section-label">the itinerary</div>
+    <div class="days-grid">
+
+      <!-- Day 1 -->
+      <div class="day-card" id="day1">
+        <div class="day-header" onclick="toggleDay('day1')">
+          <div class="day-stamp stamp-purple">DAY<br>01</div>
+          <div class="day-title-block">
+            <div class="day-title">✈ Arrival + Gentle Landing</div>
+            <div class="day-vibe-text">Seoul — settle in, no pressure</div>
+          </div>
+          <div class="day-toggle">▾</div>
+        </div>
+        <div class="day-body">
+          <div class="day-divider"></div>
+          <div class="event-list">
+            <div class="event">
+              <div class="event-time">afternoon</div>
+              <div class="event-content">
+                <div class="event-name">Check in + freshen up</div>
+                <div class="event-detail">Itaewon or Myeongdong area for central access. Drop bags, exhale.</div>
+                <div class="event-tags"><span class="etag etag-flex">flex</span></div>
+              </div>
+            </div>
+            <div class="event">
+              <div class="event-time">early eve</div>
+              <div class="event-content">
+                <div class="event-name">Insadong or Bukchon Hanok Village stroll</div>
+                <div class="event-detail">Traditional tile-roof streets, artisan shops, tea houses. Beautiful intro to the city.</div>
+                <div class="event-tags"><span class="etag etag-culture">culture</span><span class="etag etag-shop">shopping</span></div>
+              </div>
+            </div>
+            <div class="event">
+              <div class="event-time">dinner</div>
+              <div class="event-content">
+                <div class="event-name">Tosokchon — ginseng chicken soup</div>
+                <div class="event-detail">Iconic, nourishing, gentle on all stomachs. No pork, no dairy, low acidity. A soft landing for every palate.</div>
+                <div class="event-tags"><span class="etag etag-food">food</span></div>
+              </div>
+            </div>
+            <div class="event">
+              <div class="event-time">night</div>
+              <div class="event-content">
+                <div class="event-name">Cheonggyecheon Stream walk</div>
+                <div class="event-detail">Lit-up urban stream right in the city center. Peaceful and pretty for a jet-lagged evening.</div>
+                <div class="event-tags"><span class="etag etag-flex">flex</span><span class="etag etag-nature">nature</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Day 2 -->
+      <div class="day-card" id="day2">
+        <div class="day-header" onclick="toggleDay('day2')">
+          <div class="day-stamp stamp-pink">DAY<br>02</div>
+          <div class="day-title-block">
+            <div class="day-title">🧴 K-Beauty + Spa Day</div>
+            <div class="day-vibe-text">Seoul — Bethany &amp; Kaitlyn's day</div>
+          </div>
+          <div class="day-toggle">▾</div>
+        </div>
+        <div class="day-body">
+          <div class="day-divider"></div>
+          <div class="event-list">
+            <div class="event">
+              <div class="event-time">morning</div>
+              <div class="event-content">
+                <div class="event-name">Myeongdong beauty haul</div>
+                <div class="event-detail">Innisfree, Olive Young, Etude House all within steps. Budget 2–3 hours. Guys: Namdaemun Market is right there.</div>
+                <div class="event-tags"><span class="etag etag-shop">shopping</span><span class="etag etag-spa">beauty</span></div>
+              </div>
+            </div>
+            <div class="event">
+              <div class="event-time">lunch</div>
+              <div class="event-content">
+                <div class="event-name">Myeongdong street food</div>
+                <div class="event-detail">Japchae, mayak gimbap, mild tteokbokki. Kaitlyn: watch for spicy versions — always ask for 덜 맵게 (less spicy).</div>
+                <div class="event-tags"><span class="etag etag-food">food</span></div>
+              </div>
+            </div>
+            <div class="event">
+              <div class="event-time">afternoon</div>
+              <div class="event-content">
+                <div class="event-name">Dragon Hill Spa (Yongsan)</div>
+                <div class="event-detail">Multi-floor jimjilbang — saunas, scrub rooms, pools, rest areas. Plan 3–4 hours. Genuinely a local experience, not a hotel spa.</div>
+                <div class="event-tags"><span class="etag etag-spa">spa</span></div>
+              </div>
+            </div>
+            <div class="event">
+              <div class="event-time">evening</div>
+              <div class="event-content">
+                <div class="event-name">Regroup + Itaewon dinner</div>
+                <div class="event-detail">Strong international dining scene + bar options for Jacob and Michael. Everyone wins.</div>
+                <div class="event-tags"><span class="etag etag-food">food</span><span class="etag etag-bar">bars</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Day 3 -->
+      <div class="day-card" id="day3">
+        <div class="day-header" onclick="toggleDay('day3')">
+          <div class="day-stamp stamp-mint">DAY<br>03</div>
+          <div class="day-title-block">
+            <div class="day-title">🏯 History + Fine Dining + Rooftops</div>
+            <div class="day-vibe-text">Seoul — good for all four</div>
+          </div>
+          <div class="day-toggle">▾</div>
+        </div>
+        <div class="day-body">
+          <div class="day-divider"></div>
+          <div class="event-list">
+            <div class="event">
+              <div class="event-time">morning</div>
+              <div class="event-content">
+                <div class="event-name">Gyeongbokgung Palace</div>
+                <div class="event-detail">Korea's grandest palace. Arrive early. Optional hanbok rental at the gate — highly recommend for you and Kaitlyn.</div>
+                <div class="event-tags"><span class="etag etag-culture">culture</span></div>
+              </div>
+            </div>
+            <div class="event">
+              <div class="event-time">lunch</div>
+              <div class="event-content">
+                <div class="event-name">Gwangjang Market</div>
+                <div class="event-detail">Seoul's oldest market. Try bindaetteok (mung bean pancakes) and fresh handmade gimbap. Very local, very good.</div>
+                <div class="event-tags"><span class="etag etag-food">food</span><span class="etag etag-culture">culture</span></div>
+              </div>
+            </div>
+            <div class="event">
+              <div class="event-time">afternoon</div>
+              <div class="event-content">
+                <div class="event-name">Flex — Hongdae wander</div>
+                <div class="event-detail">Youth arts and music hub. Independent shops, street performers, quirky cafes. No agenda needed.</div>
+                <div class="event-tags"><span class="etag etag-flex">flex</span><span class="etag etag-shop">shopping</span></div>
+              </div>
+            </div>
+            <div class="event">
+              <div class="event-time">dinner</div>
+              <div class="event-content">
+                <div class="event-name">Fine dining — Mingles or Jungsik</div>
+                <div class="event-detail">Korean-modern cuisine, reservation required in advance. Seafood-forward, accommodation for dietary notes.</div>
+                <div class="event-tags"><span class="etag etag-food">food</span></div>
+              </div>
+            </div>
+            <div class="event">
+              <div class="event-time">night</div>
+              <div class="event-content">
+                <div class="event-name">Rooftop bars — Gangnam or Hannam</div>
+                <div class="event-detail">Bar Cham or Cloud 9 at Grand Hyatt for skyline views. Jacob and Michael's territory.</div>
+                <div class="event-tags"><span class="etag etag-bar">bars</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Day 4 -->
+      <div class="day-card" id="day4">
+        <div class="day-header" onclick="toggleDay('day4')">
+          <div class="day-stamp stamp-pink">DAY<br>04</div>
+          <div class="day-title-block">
+            <div class="day-title">💜 K-Pop + Gangnam + Rest</div>
+            <div class="day-vibe-text">Seoul — Kaitlyn's day, lighter afternoon</div>
+          </div>
+          <div class="day-toggle">▾</div>
+        </div>
+        <div class="day-body">
+          <div class="day-divider"></div>
+          <div class="event-list">
+            <div class="event">
+              <div class="event-time">morning</div>
+              <div class="event-content">
+                <div class="event-name">HYBE Insight or SMTOWN Museum</div>
+                <div class="event-detail">HYBE (BTS, NewJeans, TXT) needs advance tickets — book ahead. SMTOWN for EXO, aespa, SHINee fans. Check Kaitlyn's faves first!</div>
+                <div class="event-tags"><span class="etag etag-kpop">k-pop</span></div>
+              </div>
+            </div>
+            <div class="event">
+              <div class="event-time">midday</div>
+              <div class="event-content">
+                <div class="event-name">Garosu-gil, Gangnam</div>
+                <div class="event-detail">Leafy pedestrian street with independent boutiques and concept stores. Less chaotic than Myeongdong, more curated.</div>
+                <div class="event-tags"><span class="etag etag-shop">shopping</span></div>
+              </div>
+            </div>
+            <div class="event">
+              <div class="event-time">afternoon</div>
+              <div class="event-content">
+                <div class="event-name">Rest or Apgujeong beauty</div>
+                <div class="event-detail">Apgujeong Rodeo has high-end Korean skincare clinics and salons. Or just take this as a genuine break before Busan.</div>
+                <div class="event-tags"><span class="etag etag-spa">beauty</span><span class="etag etag-flex">flex</span></div>
+              </div>
+            </div>
+            <div class="event">
+              <div class="event-time">dinner</div>
+              <div class="event-content">
+                <div class="event-name">Korean BBQ — beef focus</div>
+                <div class="event-detail">Galbi (short rib) or bulgogi. Naturally low-dairy, customizable for everyone. Quintessential.</div>
+                <div class="event-tags"><span class="etag etag-food">food</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Day 5 -->
+      <div class="day-card" id="day5">
+        <div class="day-header" onclick="toggleDay('day5')">
+          <div class="day-stamp stamp-cyan">DAY<br>05</div>
+          <div class="day-title-block">
+            <div class="day-title">🚄 Seoul → Busan + Coastal Arrival</div>
+            <div class="day-vibe-text">Travel day — afternoon is yours</div>
+          </div>
+          <div class="day-toggle">▾</div>
+        </div>
+        <div class="day-body">
+          <div class="day-divider"></div>
+          <div class="event-list">
+            <div class="event">
+              <div class="event-time">morning</div>
+              <div class="event-content">
+                <div class="event-name">KTX — Seoul Station to Busan</div>
+                <div class="event-detail">2.5 hours, smooth, scenic. Book together in advance. No airport stress.</div>
+                <div class="event-tags"><span class="etag etag-flex">travel</span></div>
+              </div>
+            </div>
+            <div class="event">
+              <div class="event-time">afternoon</div>
+              <div class="event-content">
+                <div class="event-name">Haeundae Beach walk</div>
+                <div class="event-detail">Busan's main beach. Wide, beautiful, no agenda needed. Get lunch near the water and just exist.</div>
+                <div class="event-tags"><span class="etag etag-nature">nature</span><span class="etag etag-flex">flex</span></div>
+              </div>
+            </div>
+            <div class="event">
+              <div class="event-time">late afternoon</div>
+              <div class="event-content">
+                <div class="event-name">Haedong Yonggungsa Temple (optional)</div>
+                <div class="event-detail">Dramatic seaside Buddhist temple — one of Korea's most striking. 20 min from Haeundae. Skip if the group needs rest.</div>
+                <div class="event-tags"><span class="etag etag-culture">culture</span><span class="etag etag-nature">nature</span></div>
+              </div>
+            </div>
+            <div class="event">
+              <div class="event-time">dinner</div>
+              <div class="event-content">
+                <div class="event-name">Jagalchi Market seafood</div>
+                <div class="event-detail">Busan's legendary fish market. You and Jacob pick your haul. Kaitlyn: grilled options and light soups available.</div>
+                <div class="event-tags"><span class="etag etag-food">food</span></div>
+              </div>
+            </div>
+            <div class="event">
+              <div class="event-time">night</div>
+              <div class="event-content">
+                <div class="event-name">Gwangalli Beach + bar strip</div>
+                <div class="event-detail">Gwangan Bridge lit up at night + a solid bar scene. Jacob and Michael will be happy.</div>
+                <div class="event-tags"><span class="etag etag-bar">bars</span><span class="etag etag-nature">nature</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Day 6 -->
+      <div class="day-card" id="day6">
+        <div class="day-header" onclick="toggleDay('day6')">
+          <div class="day-stamp stamp-mint">DAY<br>06</div>
+          <div class="day-title-block">
+            <div class="day-title">🏔 Nature Hike + Spa Recovery</div>
+            <div class="day-vibe-text">Busan — most active day, earn your soak</div>
+          </div>
+          <div class="day-toggle">▾</div>
+        </div>
+        <div class="day-body">
+          <div class="day-divider"></div>
+          <div class="event-list">
+            <div class="event">
+              <div class="event-time">morning</div>
+              <div class="event-content">
+                <div class="event-name">Geumjeongsan Mountain hike</div>
+                <div class="event-detail">Korea's largest fortress walls on a mountain above Busan. Take the cable car partway up, then walk the ridgeline. City + coast views.</div>
+                <div class="event-tags"><span class="etag etag-nature">nature</span><span class="etag etag-culture">culture</span></div>
+              </div>
+            </div>
+            <div class="event">
+              <div class="event-time">lunch</div>
+              <div class="event-content">
+                <div class="event-name">Beomeosa Temple + area lunch</div>
+                <div class="event-detail">Ancient Buddhist temple at the mountain base. Light tofu jjigae, vegetables, rice. Peaceful and restorative.</div>
+                <div class="event-tags"><span class="etag etag-food">food</span><span class="etag etag-culture">culture</span></div>
+              </div>
+            </div>
+            <div class="event">
+              <div class="event-time">afternoon</div>
+              <div class="event-content">
+                <div class="event-name">Hurshimchung Spa</div>
+                <div class="event-detail">One of the largest spas in Asia. Hot springs, seawater pools, ocean views. Plan 2–3 hours. Absolutely deserved after the hike.</div>
+                <div class="event-tags"><span class="etag etag-spa">spa</span></div>
+              </div>
+            </div>
+            <div class="event">
+              <div class="event-time">evening</div>
+              <div class="event-content">
+                <div class="event-name">Millak Waterside Park + street food</div>
+                <div class="event-detail">Locals-favorite coastal park. Evening vendors, fish cake skewers, good light.</div>
+                <div class="event-tags"><span class="etag etag-flex">flex</span><span class="etag etag-nature">nature</span></div>
+              </div>
+            </div>
+            <div class="event">
+              <div class="event-time">dinner</div>
+              <div class="event-content">
+                <div class="event-name">Gijang raw fish (hoe) restaurant</div>
+                <div class="event-detail">Busan's finest fresh sashimi area. You and Jacob are in your element here.</div>
+                <div class="event-tags"><span class="etag etag-food">food</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Day 7 -->
+      <div class="day-card" id="day7">
+        <div class="day-header" onclick="toggleDay('day7')">
+          <div class="day-stamp stamp-gold">DAY<br>07</div>
+          <div class="day-title-block">
+            <div class="day-title">🌅 Slow Morning + Gamcheon + Goodbye</div>
+            <div class="day-vibe-text">Busan — don't overpack today</div>
+          </div>
+          <div class="day-toggle">▾</div>
+        </div>
+        <div class="day-body">
+          <div class="day-divider"></div>
+          <div class="event-list">
+            <div class="event">
+              <div class="event-time">morning</div>
+              <div class="event-content">
+                <div class="event-name">Slow breakfast + checkout</div>
+                <div class="event-detail">Unhurried. Store luggage with hotel if your flight is later.</div>
+                <div class="event-tags"><span class="etag etag-flex">flex</span></div>
+              </div>
+            </div>
+            <div class="event">
+              <div class="event-time">mid-morning</div>
+              <div class="event-content">
+                <div class="event-name">Gamcheon Culture Village</div>
+                <div class="event-detail">Busan's "Santorini of Korea" — a hillside of painted homes, murals, and tiny alleyways. Beautiful and genuinely charming. 1.5–2 hours.</div>
+                <div class="event-tags"><span class="etag etag-culture">culture</span></div>
+              </div>
+            </div>
+            <div class="event">
+              <div class="event-time">lunch</div>
+              <div class="event-content">
+                <div class="event-name">Nampo-dong — final meal</div>
+                <div class="event-detail">Near Jagalchi. Street food, small restaurants. Ssiat hotteok (walnut sugar pancakes) are mandatory before you leave.</div>
+                <div class="event-tags"><span class="etag etag-food">food</span></div>
+              </div>
+            </div>
+            <div class="event">
+              <div class="event-time">afternoon</div>
+              <div class="event-content">
+                <div class="event-name">Gimhae Airport</div>
+                <div class="event-detail">30–40 min from central Busan. Build buffer. Final Haeundae beach walk if time allows.</div>
+                <div class="event-tags"><span class="etag etag-flex">flex</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="food-note-box"><strong>Last-meal tip:</strong> Korean dining is naturally communal — banchan (shared small sides) come with every meal. Pick around the kimchi-heavy ones if needed. You'll leave knowing how to eat well here.</div>
+        </div>
+      </div>
+
+    </div><!-- /days-grid -->
+  </section>
+
+  <!-- ══════════════════ FOOD NOTES ══════════════════ -->
+  <section class="section">
+    <div class="section-label">eating notes</div>
+    <div class="food-grid">
+      <div class="food-person-card">
+        <div class="food-person-name"><span class="food-person-emoji">🌸</span>Bethany</div>
+        <ul class="food-tips">
+          <li>Avoid heavy-fat prep — go grilled or steamed</li>
+          <li>Galbi, bulgogi, seafood, japchae all good</li>
+          <li>Skip samgyeopsal (pork belly)</li>
+        </ul>
+      </div>
+      <div class="food-person-card">
+        <div class="food-person-name"><span class="food-person-emoji">💜</span>Kaitlyn</div>
+        <ul class="food-tips">
+          <li>High acidity — watch spicy sauces + kimchi</li>
+          <li>Ask 덜 맵게 (less spicy) when ordering</li>
+          <li>Safe: japchae, steamed dumplings, ginseng chicken</li>
+          <li>Avoid gochujang-heavy soups</li>
+        </ul>
+      </div>
+      <div class="food-person-card">
+        <div class="food-person-name"><span class="food-person-emoji">🐚</span>Jacob</div>
+        <ul class="food-tips">
+          <li>Eat literally everything</li>
+          <li>Seafood hero: Jagalchi + Gijang are your days</li>
+        </ul>
+      </div>
+      <div class="food-person-card">
+        <div class="food-person-name"><span class="food-person-emoji">🏯</span>Michael</div>
+        <ul class="food-tips">
+          <li>Lactose intolerant — traditional Korean is mostly dairy-free</li>
+          <li>Watch seolleongtang (milky bone broth)</li>
+          <li>Most grilled, stewed, and rice dishes are safe</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════ TIPS ══════════════════ -->
+  <section class="section">
+    <div class="section-label">good to know</div>
+    <div class="tips-grid">
+      <div class="tip-card">
+        <span class="tip-icon">💳</span>
+        <div class="tip-title">T-money card</div>
+        <div class="tip-text">Buy one at the airport. Works on every subway, bus, and even some convenience stores across both cities.</div>
+      </div>
+      <div class="tip-card">
+        <span class="tip-icon">📱</span>
+        <div class="tip-title">Naver Maps > Google</div>
+        <div class="tip-text">Google Maps is weirdly unreliable in Korea. Download Naver Maps before you land. It has English.</div>
+      </div>
+      <div class="tip-card">
+        <span class="tip-icon">🎟</span>
+        <div class="tip-title">Book ahead</div>
+        <div class="tip-text">HYBE Insight tickets sell out. Mingles and Jungsik need reservations. Do these before departure.</div>
+      </div>
+      <div class="tip-card">
+        <span class="tip-icon">💜</span>
+        <div class="tip-title">K-pop homework</div>
+        <div class="tip-text">Kaitlyn: let the group know your faves! HYBE vs SMTOWN determines which museum is worth the morning.</div>
+      </div>
+      <div class="tip-card">
+        <span class="tip-icon">🚄</span>
+        <div class="tip-title">KTX tip</div>
+        <div class="tip-text">Book seats together through Korail Pass or the SRT app. Day 5 train — aim for mid-morning departure.</div>
+      </div>
+      <div class="tip-card">
+        <span class="tip-icon">🛁</span>
+        <div class="tip-title">Jimjilbang culture</div>
+        <div class="tip-text">Dragon Hill + Hurshimchung are multi-floor experiences. Bring a change of clothes. Plan to linger. These aren't hotel spas.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════ PACKING ══════════════════ -->
+  <section class="section">
+    <div class="section-label">pack this</div>
+    <div class="pack-grid">
+      <div class="pack-category">
+        <div class="pack-cat-title">essentials</div>
+        <ul class="pack-items" id="pack-essentials">
+          <li onclick="toggleCheck(this)"><span class="check-box"></span>T-money card (buy at airport)</li>
+          <li onclick="toggleCheck(this)"><span class="check-box"></span>Universal power adapter</li>
+          <li onclick="toggleCheck(this)"><span class="check-box"></span>Comfortable walking shoes</li>
+          <li onclick="toggleCheck(this)"><span class="check-box"></span>Reusable water bottle</li>
+          <li onclick="toggleCheck(this)"><span class="check-box"></span>Naver Maps downloaded</li>
+          <li onclick="toggleCheck(this)"><span class="check-box"></span>Papago translator app</li>
+        </ul>
+      </div>
+      <div class="pack-category">
+        <div class="pack-cat-title">spa + beauty</div>
+        <ul class="pack-items">
+          <li onclick="toggleCheck(this)"><span class="check-box"></span>Flip flops for jimjilbang</li>
+          <li onclick="toggleCheck(this)"><span class="check-box"></span>Extra bag for Olive Young haul</li>
+          <li onclick="toggleCheck(this)"><span class="check-box"></span>Hair tie (sauna-ready)</li>
+          <li onclick="toggleCheck(this)"><span class="check-box"></span>Sunscreen (SPF 50+ — Korean brands are great)</li>
+        </ul>
+      </div>
+      <div class="pack-category">
+        <div class="pack-cat-title">hiking day</div>
+        <ul class="pack-items">
+          <li onclick="toggleCheck(this)"><span class="check-box"></span>Lightweight layers</li>
+          <li onclick="toggleCheck(this)"><span class="check-box"></span>Trail shoes or sturdy sneakers</li>
+          <li onclick="toggleCheck(this)"><span class="check-box"></span>Small day pack</li>
+          <li onclick="toggleCheck(this)"><span class="check-box"></span>Snacks (7-Eleven everywhere, fyi)</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</div><!-- /container -->
+
+<!-- ══════════════════ FOOTER ══════════════════ -->
+<footer class="footer">
+  <span class="footer-glow">서울에서 만나요 ✦</span>
+  <div class="footer-pixel">
+    see you in seoul<br>
+    🌸 🐚 💜 🏯<br>
+    made with way too much enthusiasm
+  </div>
+</footer>
+
+<script>
+  // Starfield
+  const starsEl = document.getElementById('stars');
+  for (let i = 0; i < 80; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    const size = Math.random() < 0.7 ? 1 : Math.random() < 0.5 ? 2 : 3;
+    s.style.cssText = `
+      width:${size}px; height:${size}px;
+      left:${Math.random()*100}%;
+      top:${Math.random()*100}%;
+      --d:${2 + Math.random()*4}s;
+      --o:${0.3 + Math.random()*0.6};
+      animation-delay:${Math.random()*5}s;
+    `;
+    starsEl.appendChild(s);
+  }
+
+  // Day accordion
+  function toggleDay(id) {
+    const card = document.getElementById(id);
+    card.classList.toggle('open');
+  }
+
+  // Packing checklist
+  function toggleCheck(li) {
+    li.classList.toggle('checked');
+    const box = li.querySelector('.check-box');
+    box.textContent = li.classList.contains('checked') ? '✓' : '';
+  }
+</script>
+</body>
+</html>
